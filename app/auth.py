@@ -18,15 +18,15 @@ def load_logged_on_user():
 
 @bp.route("/signup", methods=("GET", "POST"))
 def signup():
-    if request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
-        user = User(username=username, password=generate_password_hash(password))
-        db.session.add(user)
-        db.session.commit()
-        return redirect(url_for("auth.login"))
+    if request.method == "GET":
+        return render_template("auth/signup.html", errors={})
 
-    return render_template("auth/signup.html")
+    username = request.form["username"]
+    password = request.form["password"]
+    user = User(username=username, password=generate_password_hash(password))
+    db.session.add(user)
+    db.session.commit()
+    return redirect(url_for("auth.login"))
 
 
 @bp.route("/login", methods=("GET", "POST"))
