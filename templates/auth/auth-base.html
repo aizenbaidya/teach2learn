@@ -30,8 +30,10 @@
                     <input type="password" name="password" id="password"
                         class="bg-transparent border-0 p-0 me-3 flex-grow-1" value="{{ request.form['password'] }}"
                         autocomplete="off" style="min-width: 0; outline: none;">
-                    <i class="flex-shrink-0 fs-4"
-                        style="font-family: 'nes-icons'; font-style: normal; line-height: 1;">&#xea17;</i>
+                    <button type="button" id="eye-button" class="bg-transparent border-0 p-0 lh-1">
+                        <i id="eye-icon" class="flex-shrink-0 fs-4 lh-1"
+                            style="font-family: 'nes-icons'; font-style: normal;">&#xea17;</i>
+                    </button>
                 </div>
             </div>
             <button type="submit" class="nes-btn is-primary">{{ page_name }}</button>
