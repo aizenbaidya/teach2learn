@@ -1,0 +1,14 @@
+.venv/
+.vscode/
+__pycache__/
+node_modules/
+static/dist/
+
+.env
+.env.example
+.gitignore
+Dockerfile
+compose.yaml
+run.sh
+.dockerignore
+.git
