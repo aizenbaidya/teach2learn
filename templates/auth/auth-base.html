@@ -19,7 +19,7 @@
                 </div>
                 <input name="username" id="username"
                     class="nes-input w-auto {{ 'is-error' if errors['username'] else '' }}"
-                    value="{{ request.form['username'] }}">
+                    value="{{ request.form['username'] }}" autocomplete="on">
             </div>
             <div class="nes-field d-flex flex-column">
                 <div class="d-flex flex-row">
@@ -28,7 +28,7 @@
                 </div>
                 <input type="password" name="password" id="password"
                     class="nes-input w-auto {{ 'is-error' if errors['password'] else '' }}"
-                    value="{{ request.form['password'] }}">
+                    value="{{ request.form['password'] }}" autocomplete="on">
             </div>
             <button type="submit" class="nes-btn is-primary">{{ page_name }}</button>
         </form>
