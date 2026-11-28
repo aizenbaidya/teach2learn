@@ -3,9 +3,20 @@
 {% block title %}Home{% endblock %}
 
 {% block body %}
-<h1>Hello!!</h1>
-<p>{{ g.user.username or ":(" }}</p>
-<form action="{{ url_for('auth.logout') }}" method="post">
-    <button type="submit" class="nes-btn is-success">Logout</button>
-</form>
+<div class="vh-100 p-4">
+    <div class="nes-container h-100">
+        <div class="d-flex align-items-center">
+            <h1 class="mb-0">Teach2Learn</h1>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                {% if g.user %}
+                <p class="text-secondary mb-0">{{ g.user.username }}</p>
+                {% endif %}
+                <form action="{{ url_for('auth.logout') }}" method="post">
+                    <button type="submit" class="nes-btn">Logout</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
 {% endblock %}

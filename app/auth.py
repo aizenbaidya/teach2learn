@@ -86,9 +86,11 @@ def login():
     return redirect(url_for("homepage"))
 
 
-@bp.route("/logout", methods=("POST",))
+@bp.route("/logout", methods=("GET", "POST"))
 def logout():
-    session.clear()
+    if request.method == "POST":
+        session.clear()
+
     return redirect(url_for("auth.login"))
 
 
