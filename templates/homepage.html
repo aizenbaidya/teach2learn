@@ -4,7 +4,7 @@
 
 {% block body %}
 <div class="vh-100 p-4">
-    <div class="nes-container h-100">
+    <div class="nes-container h-100 d-flex flex-column">
         <div class="d-flex align-items-center">
             <h1 class="mb-0">Teach2Learn</h1>
             <div class="ms-auto d-flex align-items-center gap-2">
@@ -17,6 +17,28 @@
             </div>
         </div>
 
+        <div class="d-grid gap-4 my-auto" style="grid-template-columns: 1fr 1fr;">
+            <div class="nes-container with-title is-centered">
+                <p class="title">Teach</p>
+                <a type="button" class="nes-btn is-primary" href="">I want to teach!</a>
+            </div>
+            <div class="nes-container with-title is-centered">
+                <p class="title">Learn</p>
+                <button type="button" class="nes-btn">I want to learn!</button>
+            </div>
+            <div class="nes-container with-title is-centered">
+                <p class="title">Reflect</p>
+                <a type="button" class="nes-btn" href="">I want to reflect!</a>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <p class="small mb-0 text-secondary mt-auto">Teach2Learn 0.0.1</p>
+            <a href="https://github.com/aizenbaidya/teach2learn" class="ms-auto text-reset d-flex text-decoration-none"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fs-2 lh-1" style="font-family: 'nes-icons'; font-style: normal;">&#xea1e;</i>
+            </a>
+        </div>
     </div>
 </div>
 {% endblock %}
