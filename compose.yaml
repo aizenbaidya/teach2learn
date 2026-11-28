@@ -7,6 +7,9 @@ services:
             db:
                 condition: service_healthy
         env_file: .env
+        command: flask run --port 8000 --host=0.0.0.0 --debug
+        volumes:
+            - .:/app
     db:
         image: postgres:18
         env_file: .env
@@ -19,3 +22,7 @@ services:
             interval: 10s
             timeout: 5s
             retries: 5
+        volumes:
+            - data:/var/lib/postgresql
+volumes:
+    data:

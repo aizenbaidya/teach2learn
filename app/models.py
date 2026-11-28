@@ -9,4 +9,8 @@ class User(db.Model):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(String(16), unique=True)
-    password: Mapped[str] = mapped_column(String(16))
+    password: Mapped[str] = mapped_column()
+
+    def __init__(self, username, password):
+        self.username = username
+        self.password = password

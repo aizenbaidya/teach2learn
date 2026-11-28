@@ -4,5 +4,6 @@
 
 {% block body %}
 <h1>Hello!!</h1>
+<p>{{ g.user.username or ":(" }}</p>
 <button type="button" class="nes-btn is-success">Success</button>
 {% endblock %}

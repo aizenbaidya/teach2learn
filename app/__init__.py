@@ -16,6 +16,7 @@ def create_app():
 
     app = Flask(__name__, template_folder="../templates", static_folder="../static")
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+    app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
     from .extensions import db
 

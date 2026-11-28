@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, request
+from flask import Blueprint, render_template, request, session, redirect, url_for, g
+from werkzeug.security import generate_password_hash, check_password_hash
 
 from .models import User
 from .extensions import db
@@ -6,18 +7,56 @@ from .extensions import db
 bp = Blueprint("auth", __name__)
 
 
+@bp.before_app_request
+def load_logged_on_user():
+    user_id = session.get("user_id")
+    if user_id is None:
+        g.user = None
+    else:
+        g.user = db.session.execute(db.select(User).filter_by(id=user_id)).scalar_one()
+
+
 @bp.route("/signup", methods=("GET", "POST"))
 def signup():
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
-        user = User(username=username, password=password)
+        user = User(username=username, password=generate_password_hash(password))
         db.session.add(user)
         db.session.commit()
+        return redirect(url_for("auth.login"))
 
     return render_template("auth/signup.html")
 
 
-@bp.route("/login")
+@bp.route("/login", methods=("GET", "POST"))
 def login():
-    return render_template("auth/login.html")
+    if request.method == "GET":
+        return render_template("auth/login.html", errors={})
+
+    username = request.form["username"]
+    password = request.form["password"]
+    errors = {}
+
+    if not username:
+        errors["username"] = "Required!"
+    if not password:
+        errors["password"] = "Required!"
+    if errors:
+        return render_template("auth/login.html", errors=errors)
+
+    user = db.session.execute(
+        db.select(User).filter_by(username=username)
+    ).scalar_one_or_none()
+
+    if user is None:
+        errors["username"] = "Invalid!"
+        return render_template("auth/login.html", errors=errors)
+
+    if not check_password_hash(user.password, password):
+        errors["password"] = "Invalid!"
+        return render_template("auth/login.html", errors=errors)
+
+    session.clear()
+    session["user_id"] = user.id
+    return redirect(url_for("homepage"))
