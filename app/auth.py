@@ -1,6 +1,7 @@
 import functools
 from flask import Blueprint, render_template, request, session, redirect, url_for, g
 from werkzeug.security import generate_password_hash, check_password_hash
+from sqlalchemy.exc import IntegrityError
 
 from .models import User
 from .extensions import db
@@ -27,9 +28,25 @@ def signup():
 
     username = request.form["username"]
     password = request.form["password"]
+    errors = {}
+
+    if not username:
+        errors["username"] = "Required!"
+    if not password:
+        errors["password"] = "Required!"
+    if errors:
+        return render_template("auth/signup.html", errors=errors)
+
     user = User(username=username, password=generate_password_hash(password))
+
     db.session.add(user)
-    db.session.commit()
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        errors["username"] = "Invalid!"
+        return render_template("auth/signup.html", errors=errors)
+
     return redirect(url_for("auth.login"))
 
 
