@@ -26,9 +26,13 @@
                     <label for="password">Password</label>
                     <span class="nes-text is-error ms-auto">{{ errors["password"] }}</span>
                 </div>
-                <input type="password" name="password" id="password"
-                    class="nes-input w-auto {{ 'is-error' if errors['password'] else '' }}"
-                    value="{{ request.form['password'] }}" autocomplete="off">
+                <div class="w-auto d-flex nes-input align-items-center {{ 'is-error' if errors['password'] else '' }}">
+                    <input type="password" name="password" id="password"
+                        class="bg-transparent border-0 p-0 me-3 flex-grow-1" value="{{ request.form['password'] }}"
+                        autocomplete="off" style="min-width: 0; outline: none;">
+                    <i class="flex-shrink-0 fs-4"
+                        style="font-family: 'nes-icons'; font-style: normal; line-height: 1;">&#xea17;</i>
+                </div>
             </div>
             <button type="submit" class="nes-btn is-primary">{{ page_name }}</button>
         </form>
