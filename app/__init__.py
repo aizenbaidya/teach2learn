@@ -2,6 +2,8 @@ import os
 from flask import Flask, render_template
 from dotenv import load_dotenv
 
+from .auth import login_required
+
 
 def create_app():
     """The application factory function.
@@ -23,6 +25,7 @@ def create_app():
     db.init_app(app)
 
     @app.route("/")
+    @login_required
     def homepage():
         return render_template("homepage.html")
 
