@@ -1,6 +1,8 @@
 import secrets
 from sqlalchemy.orm import mapped_column, Mapped
 from sqlalchemy import String, Text, ForeignKey, DateTime
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.ext.mutable import MutableList
 from datetime import datetime
 
 from .extensions import db
@@ -56,3 +58,20 @@ class Conversation(db.Model):
 
     def __init__(self, user_id: int):
         self.user_id = user_id
+
+class KnowledgeGraph(db.Model):
+    __tablename__ = "knowledge_graphs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    conversation_id: Mapped[int] = mapped_column(
+        ForeignKey("conversations.id"), unique=True
+    )
+    elements: Mapped[list[dict[str, str]]] = mapped_column(
+        MutableList.as_mutable(JSONB), default=list
+    )
+    last_message_id: Mapped[int] = mapped_column(default=0)
+
+    def __init__(self, conversation_id: int):
+        self.conversation_id = conversation_id
+        self.elements = []
+        self.last_message_id = 0
