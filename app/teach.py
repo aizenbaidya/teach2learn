@@ -1,5 +1,5 @@
 import anthropic
-from flask import Blueprint, render_template, request, jsonify, g
+from flask import Blueprint, render_template, request, jsonify, g, redirect, url_for
 from datetime import timedelta
 
 from .auth import login_required
@@ -26,9 +26,16 @@ def index():
     return render_template("teach/index.html", remaining_seconds=SESSION_SECONDS)
 
 
-@bp.route("/end")
+@bp.route("/end", methods=("POST",))
+@login_required
 def end():
-    return ""
+    db.session.execute(
+        db.update(Conversation)
+        .where(Conversation.user_id == g.user.id, Conversation.ended_at.is_(None))
+        .values(ended_at=utcnow())
+    )
+    db.session.commit()
+    return redirect(url_for("homepage"))
 
 
 @bp.route("/chat", methods=("POST",))

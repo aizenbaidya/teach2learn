@@ -10,3 +10,10 @@ body {
 .nes-container.with-title > .title {
     background-color: var(--page-bg);
 }
+
+.hide-scrollbar {
+    scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}

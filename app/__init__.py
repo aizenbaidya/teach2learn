@@ -31,8 +31,10 @@ def create_app():
 
     from . import auth
     from . import teach
+    from . import reflect
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(teach.bp)
+    app.register_blueprint(reflect.bp)
 
     return app
