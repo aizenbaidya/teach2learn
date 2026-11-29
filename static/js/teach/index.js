@@ -172,3 +172,10 @@ kgButton.addEventListener("click", async () => {
     kgDialog.showModal();
     await loadKnowledgeGraph();
 });
+
+const todoListButton = document.getElementById("todo-list-button");
+const todoListDialog = document.getElementById("todo-list-dialog");
+
+todoListButton.addEventListener("click", async () => {
+    todoListDialog.showModal();
+});
