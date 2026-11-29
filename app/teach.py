@@ -1,21 +1,20 @@
-from flask import Blueprint, render_template, jsonify, request, g, redirect, url_for
 import anthropic
+from flask import Blueprint, render_template, request, jsonify, g, redirect, url_for
 from datetime import timedelta
 from langchain_core.documents import Document
 from langchain_openai import ChatOpenAI
 from langchain_neo4j import LLMGraphTransformer
 
 from .auth import login_required
-from .db import db
-from .models import Conversation, Message, KnowledgeGraph
+from .extensions import db
 from .utils import get_file_contents, utcnow
+from .models import Message, Conversation, KnowledgeGraph
+
+SESSION_SECONDS = 10 * 60
 
 bp = Blueprint("teach", __name__, url_prefix="/teach")
 client = anthropic.Anthropic()
 transformer = LLMGraphTransformer(llm=ChatOpenAI(model="gpt-6.2-astra"))
-
-SESSION_SECONDS = 10 * 60
-
 
 def extract_graph_documents(text):
     return transformer.convert_to_graph_documents([Document(page_content=text)])
@@ -111,19 +110,6 @@ def knowledge_graph():
     db.session.commit()
     return jsonify(elements=kg.elements)
 
-
-@bp.route("/end", methods=("POST",))
-@login_required
-def end():
-    db.session.execute(
-        db.update(Conversation)
-        .where(Conversation.user_id == g.user.id, Conversation.ended_at.is_(None))
-        .values(ended_at=utcnow())
-    )
-    db.session.commit()
-    return redirect(url_for("homepage"))
-
-
 @bp.route("")
 @login_required
 def index():
@@ -137,23 +123,16 @@ def index():
     return render_template("teach/index.html", remaining_seconds=SESSION_SECONDS)
 
 
-def get_active_conversation(user_id):
-    conversation = (
-        db.session.execute(
-            db.select(Conversation)
-            .filter_by(user_id=user_id, ended_at=None)
-            .order_by(Conversation.created_at.desc())
-        )
-        .scalars()
-        .first()
+@bp.route("/end", methods=("POST",))
+@login_required
+def end():
+    db.session.execute(
+        db.update(Conversation)
+        .where(Conversation.user_id == g.user.id, Conversation.ended_at.is_(None))
+        .values(ended_at=utcnow())
     )
-
-    if conversation is None:
-        conversation = Conversation(user_id=user_id)
-        db.session.add(conversation)
-        db.session.flush()
-
-    return conversation
+    db.session.commit()
+    return redirect(url_for("homepage"))
 
 
 @bp.route("/chat", methods=("POST",))
@@ -215,3 +194,22 @@ def chat():
     )
 
     return jsonify(output_text=student_text, remaining_seconds=remaining_seconds)
+
+
+def get_active_conversation(user_id):
+    conversation = (
+        db.session.execute(
+            db.select(Conversation)
+            .filter_by(user_id=user_id, ended_at=None)
+            .order_by(Conversation.created_at.desc())
+        )
+        .scalars()
+        .first()
+    )
+
+    if conversation is None:
+        conversation = Conversation(user_id=user_id)
+        db.session.add(conversation)
+        db.session.flush()
+
+    return conversation

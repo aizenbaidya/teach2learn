@@ -1,21 +1,27 @@
-from flask import Flask, render_template, redirect, request
-from dotenv import load_dotenv
-from datetime import timedelta
 import os
+from flask import Flask, render_template
+from dotenv import load_dotenv
 
-from .db import db
 from .auth import login_required
 
 
 def create_app():
+    """The application factory function.
+
+    The Flask instance is created inside this function. All configuration, registration, and setup
+    that the application needs will happen in here. The application is then returned.
+
+    Returns:
+        The Flask application instance.
+    """
     load_dotenv()
 
     app = Flask(__name__, template_folder="../templates", static_folder="../static")
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
-    app.config["TEMPLATES_AUTO_RELOAD"] = bool(os.getenv("TEMPLATES_AUTO_RELOAD"))
-    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-    app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
+
+    from .extensions import db
+
     db.init_app(app)
 
     @app.route("/")
@@ -23,6 +29,7 @@ def create_app():
     def homepage():
         return render_template("homepage.html")
 
+<<<<<<< HEAD
     with app.app_context():
         db.create_all()
         db.engine.dispose()
@@ -30,10 +37,16 @@ def create_app():
     import app.auth as auth
     import app.teach as teach
     import app.reflect as reflect
+=======
+    from . import auth
+    from . import teach
+    from . import reflect
+>>>>>>> rewrite-2
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(teach.bp)
     app.register_blueprint(reflect.bp)
+<<<<<<< HEAD
 
     CANONICAL_HOST = os.getenv("CANONICAL_HOST")
 
@@ -44,5 +57,7 @@ def create_app():
                 "http://", "https://", 1
             )
             return redirect(url, code=308)
+=======
+>>>>>>> rewrite-2
 
     return app

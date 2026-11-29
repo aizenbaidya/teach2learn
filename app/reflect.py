@@ -2,7 +2,11 @@ from flask import Blueprint, abort, render_template, g, request
 
 from .auth import login_required
 from .models import Conversation, Message
+<<<<<<< HEAD
 from .db import db
+=======
+from .extensions import db
+>>>>>>> rewrite-2
 
 bp = Blueprint("reflect", __name__, url_prefix="/reflect")
 

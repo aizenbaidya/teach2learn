@@ -1,10 +1,9 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-    base: "/static/dist/",
+    base: "/static/dist",
     build: {
-        outDir: "static/dist/",
-        emptyOutDir: true,
+        outDir: "static/dist",
         rolldownOptions: {
             input: {
                 base: "static/js/base.js",

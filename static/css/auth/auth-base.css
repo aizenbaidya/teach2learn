@@ -1,13 +1,7 @@
-.nes-input input {
+.nes-input {
+    background-color: transparent;
     min-width: 0;
 }
-
-.nes-input:focus,
-.nes-input input:focus {
+.nes-input:focus {
     outline: none;
-}
-
-#eye-icon {
-    transform: scale(1.5);
-    transform-origin: center;
 }
