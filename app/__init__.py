@@ -30,7 +30,9 @@ def create_app():
         return render_template("homepage.html")
 
     from . import auth
+    from . import teach
 
     app.register_blueprint(auth.bp)
+    app.register_blueprint(teach.bp)
 
     return app
