@@ -4,6 +4,7 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@fontsource/press-start-2p": "6.0.0",
     "nes.css": "^2.2.1"
   },
   "devDependencies": {
