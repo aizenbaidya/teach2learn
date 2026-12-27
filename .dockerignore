@@ -1,6 +1,8 @@
 __pycache__/
 .venv/
 .vscode/
+node_modules/
+static/dist/
 
 .gitignore
 run.sh
