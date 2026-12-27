@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 
 
 def create_app():
@@ -10,10 +10,10 @@ def create_app():
     Returns:
         The Flask application.
     """
-    app = Flask(__name__)
+    app = Flask(__name__, template_folder="../templates/")
 
     @app.route("/")
-    def hello():
-        return "Hello!!"
+    def home():
+        return render_template("home.html")
 
     return app
