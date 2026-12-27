@@ -16,4 +16,8 @@ def create_app():
     def home():
         return render_template("home.html")
 
+    from . import auth
+
+    app.register_blueprint(auth.bp)
+
     return app
