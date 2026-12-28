@@ -4,6 +4,7 @@
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='dist/auth-base.css') }}">
+<script src="{{ url_for('static', filename='dist/auth-base.js') }}" defer></script>
 {% endblock %}
 
 {% block body %}
@@ -13,11 +14,19 @@
         <form method="post" class="d-flex flex-column gap-4">
             <div class="nes-field d-flex flex-column">
                 <label for="username">Username</label>
-                <input type="text" id="username" class="nes-input w-auto" style="outline: none;" autocomplete="off">
+                <input type="text" id="username" class="nes-input w-auto bg-transparent" style="outline: none;"
+                    autocomplete="off">
             </div>
             <div class="nes-field d-flex flex-column">
                 <label for="password">Password</label>
-                <input type="password" id="password" class="nes-input w-auto" style="outline: none;" autocomplete="off">
+                <div class="d-flex nes-input w-auto">
+                    <input type="password" id="password" class="bg-transparent border-0 flex-grow-1 p-0 me-3"
+                        style="min-width: 0; outline: none;" autocomplete="off">
+                    <button id="eye-button" type="button" class="bg-transparent border-0 lh-1 p-0">
+                        <i id="eye-icon" style="font-family: 'nes-icons'; font-style: normal;"
+                            class="fs-4 lh-1">&#xea17;</i>
+                    </button>
+                </div>
             </div>
             <button type="submit" class="nes-btn is-primary">{{ page_name }}</button>
         </form>

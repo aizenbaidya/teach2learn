@@ -7,7 +7,7 @@ export default defineConfig({
         rolldownOptions: {
             input: {
                 base: "static/js/base.js",
-                "auth-base": "static/css/auth-base.css",
+                "auth-base": "static/js/auth-base.js",
             },
             output: {
                 entryFileNames: "[name].js",
