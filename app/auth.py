@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request, redirect, url_for
 
 bp = Blueprint("auth", __name__)
 
@@ -8,6 +8,14 @@ def login():
     return render_template("auth/login.html")
 
 
-@bp.route("/signup")
+@bp.route("/signup", methods=("GET", "POST"))
 def signup():
-    return render_template("auth/signup.html")
+    if request.method == "GET":
+        return render_template("auth/signup.html")
+
+    username = request.form["username"]
+    password = request.form["password"]
+
+    print(username, password)
+
+    return redirect(url_for("auth.login"))
