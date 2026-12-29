@@ -1,4 +1,6 @@
 from flask import Flask, render_template
+from dotenv import load_dotenv
+import os
 
 
 def create_app():
@@ -10,7 +12,14 @@ def create_app():
     Returns:
         The Flask application.
     """
+    load_dotenv()
+
     app = Flask(__name__, template_folder="../templates/", static_folder="../static/")
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+
+    from .extensions import db
+
+    db.init_app(app)
 
     @app.route("/")
     def home():
