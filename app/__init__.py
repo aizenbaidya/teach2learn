@@ -2,6 +2,8 @@ from flask import Flask, render_template
 from dotenv import load_dotenv
 import os
 
+from .auth import login_required
+
 
 def create_app():
     """The application factory function.
@@ -15,6 +17,7 @@ def create_app():
     load_dotenv()
 
     app = Flask(__name__, template_folder="../templates/", static_folder="../static/")
+    app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 
     from .extensions import db
@@ -22,6 +25,7 @@ def create_app():
     db.init_app(app)
 
     @app.route("/")
+    @login_required
     def home():
         return render_template("home.html")
 
