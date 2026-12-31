@@ -22,6 +22,9 @@ def load_logged_in_user():
 
 @bp.route("/login", methods=("GET", "POST"))
 def login():
+    if g.user:
+        return redirect(url_for("home"))
+
     if request.method == "GET":
         return render_template("auth/login.html", errors={})
 
@@ -57,6 +60,9 @@ def login():
 
 @bp.route("/signup", methods=("GET", "POST"))
 def signup():
+    if g.user:
+        return redirect(url_for("home"))
+
     if request.method == "GET":
         return render_template("auth/signup.html", errors={})
 
