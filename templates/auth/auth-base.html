@@ -14,7 +14,7 @@
         <form method="post" class="d-flex flex-column gap-4">
             <div class="nes-field d-flex flex-column">
                 <div class="d-flex">
-                    <label for="username">Username</label>
+                    <label for="username">Username</label>{% block username_tooltip %}{% endblock %}
                     <span class="nes-text is-error ms-auto">{{ errors["username"] }}</span>
                 </div>
                 <input type="text" id="username" name="username"
@@ -23,7 +23,7 @@
             </div>
             <div class="nes-field d-flex flex-column">
                 <div class="d-flex">
-                    <label for="password">Password</label>
+                    <label for="password">Password</label>{% block password_tooltip %}{% endblock %}
                     <span class="nes-text is-error ms-auto">{{ errors["password"] }}</span>
                 </div>
                 <div class="d-flex nes-input w-auto {{ 'is-error' if errors['password'] else '' }}">

@@ -1,4 +1,4 @@
-import "../css/auth-base.css";
+import "../../css/auth/auth-base.css";
 
 const eyeButton = document.getElementById("eye-button");
 const eyeIcon = document.getElementById("eye-icon");

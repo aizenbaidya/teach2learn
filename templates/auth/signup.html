@@ -1,5 +1,29 @@
 {% extends "auth/auth-base.html" %}
 
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='dist/signup.css') }}">
+<script src="{{ url_for('static', filename='dist/signup.js') }}" defer></script>
+{% endblock %}
+
 {% set page_name = "Signup" %}
+
+{% block username_tooltip %}
+<span>
+    <button type="button" style="color: #A9A9A9;" class="border-0" data-bs-toggle="tooltip" data-bs-placement="top"
+        data-bs-html="true" title="Your username must be at least <b>5</b> characters.">
+        i
+    </button>
+</span>
+{% endblock %}
+
+{% block password_tooltip %}
+<span>
+    <button type="button" style="color: #A9A9A9;" class="border-0" data-bs-toggle="tooltip" data-bs-placement="top"
+        data-bs-html="true" title="Your password must be at least <b>10</b> characters.">
+        i
+    </button>
+</span>
+{% endblock %}
 
 {% block footer %}Have an account? <a href="{{ url_for('auth.login') }}">Login</a>{% endblock %}
