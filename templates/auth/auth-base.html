@@ -4,7 +4,7 @@
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='dist/auth-base.css') }}">
-<script src="{{ url_for('static', filename='dist/auth-base.js') }}" defer></script>
+<script type="module" src="{{ url_for('static', filename='dist/auth-base.js') }}" defer></script>
 {% endblock %}
 
 {% block body %}

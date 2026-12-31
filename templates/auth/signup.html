@@ -3,7 +3,7 @@
 {% block head %}
 {{ super() }}
 <link rel="stylesheet" href="{{ url_for('static', filename='dist/signup.css') }}">
-<script src="{{ url_for('static', filename='dist/signup.js') }}" defer></script>
+<script type="module" src="{{ url_for('static', filename='dist/signup.js') }}" defer></script>
 {% endblock %}
 
 {% set page_name = "Signup" %}
