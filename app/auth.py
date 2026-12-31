@@ -1,6 +1,8 @@
+import functools
+
 from flask import Blueprint, render_template, request, redirect, url_for, session, g
 from werkzeug.security import generate_password_hash, check_password_hash
-import functools
+from sqlalchemy.exc import IntegrityError
 
 from .extensions import db
 from .models import User
@@ -21,20 +23,30 @@ def load_logged_in_user():
 @bp.route("/login", methods=("GET", "POST"))
 def login():
     if request.method == "GET":
-        return render_template("auth/login.html")
+        return render_template("auth/login.html", errors={})
 
     username = request.form["username"]
     password = request.form["password"]
+    errors = {}
+
+    if not username:
+        errors["username"] = "Required!"
+    if not password:
+        errors["password"] = "Required!"
+    if errors:
+        return render_template("auth/login.html", errors=errors)
 
     user = db.session.execute(
         db.select(User).filter_by(username=username)
     ).scalar_one_or_none()
 
     if user is None:
-        return render_template("auth/login.html")
+        errors["username"] = "Invalid!"
+        return render_template("auth/login.html", errors=errors)
 
     if not check_password_hash(user.password, password):
-        return render_template("auth/login.html")
+        errors["password"] = "Invalid!"
+        return render_template("auth/login.html", errors=errors)
 
     print(username, password)
 
@@ -46,17 +58,29 @@ def login():
 @bp.route("/signup", methods=("GET", "POST"))
 def signup():
     if request.method == "GET":
-        return render_template("auth/signup.html")
+        return render_template("auth/signup.html", errors={})
 
     username = request.form["username"]
     password = request.form["password"]
+    errors = {}
 
-    print(username, password)
+    if not username:
+        errors["username"] = "Required!"
+    if not password:
+        errors["password"] = "Required!"
+
+    if errors:
+        return render_template("auth/signup.html", errors=errors)
 
     user = User(username, generate_password_hash(password))
 
     db.session.add(user)
-    db.session.commit()
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        errors["username"] = "Invalid!"
+        return render_template("auth/signup.html", errors=errors)
 
     return redirect(url_for("auth.login"))
 

@@ -13,16 +13,23 @@
         <h1 class="mb-4">{{ page_name }}</h1>
         <form method="post" class="d-flex flex-column gap-4">
             <div class="nes-field d-flex flex-column">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" class="nes-input w-auto bg-transparent"
-                    style="outline: none;" autocomplete="off">
+                <div class="d-flex">
+                    <label for="username">Username</label>
+                    <span class="nes-text is-error ms-auto">{{ errors["username"] }}</span>
+                </div>
+                <input type="text" id="username" name="username"
+                    class="nes-input w-auto bg-transparent {{ 'is-error' if errors['username'] else '' }}"
+                    style="outline: none;" autocomplete="off" value="{{ request.form['username'] }}">
             </div>
             <div class="nes-field d-flex flex-column">
-                <label for="password">Password</label>
-                <div class="d-flex nes-input w-auto">
+                <div class="d-flex">
+                    <label for="password">Password</label>
+                    <span class="nes-text is-error ms-auto">{{ errors["password"] }}</span>
+                </div>
+                <div class="d-flex nes-input w-auto {{ 'is-error' if errors['password'] else '' }}">
                     <input type="password" id="password" name="password"
                         class="bg-transparent border-0 flex-grow-1 p-0 me-3" style="min-width: 0; outline: none;"
-                        autocomplete="off">
+                        autocomplete="off" value="{{ request.form['password'] }}">
                     <button id="eye-button" type="button" class="bg-transparent border-0 lh-1 p-0">
                         <i id="eye-icon" style="font-family: 'nes-icons'; font-style: normal;"
                             class="fs-4 lh-1">&#xea17;</i>
