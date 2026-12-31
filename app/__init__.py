@@ -29,6 +29,10 @@ def create_app():
     def home():
         return render_template("home.html")
 
+    @app.errorhandler(404)
+    def page_not_found(e):
+        return render_template("404.html", error=e), 404
+
     from . import auth
 
     app.register_blueprint(auth.bp)
