@@ -17,4 +17,4 @@ docker compose down; docker compose up --build;
 Thank you to the following projects (and many others!) for helping make Teach2Learn possible!
 
 - [NES.css](https://github.com/nostalgic-css/NES.css) by [BcRikko](https://github.com/BcRikko) and [others](https://github.com/nostalgic-css/NES.css/graphs/contributors) for the custom styling
-- [NES.icons](https://github.com/nostalgic-css/NES.icons) by [trezy](https://github.com/trezy) and [IanSSenne](https://github.com/IanSSenne)
+- [NES.icons](https://github.com/nostalgic-css/NES.icons) by [trezy](https://github.com/trezy) and [IanSSenne](https://github.com/IanSSenne) for the custom icons
