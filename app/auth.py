@@ -68,12 +68,10 @@ def signup():
         errors["username"] = "Required!"
     if not password:
         errors["password"] = "Required!"
-    if errors:
-        return render_template("auth/signup.html", errors=errors)
 
-    if len(username) < 5:
+    if username and len(username) < 5:
         errors["username"] = "Too short!"
-    if len(password) < 10:
+    if password and len(password) < 10:
         errors["password"] = "Too short!"
     if errors:
         return render_template("auth/signup.html", errors=errors)
