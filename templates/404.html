@@ -2,6 +2,10 @@
 
 {% block title %}Page Not Found{% endblock %}
 
+{% block head %}
+<link rel="preload" href="{{ url_for('static', filename='img/rotten-apple.svg') }}" as="image" type="image/svg+xml" />
+{% endblock %}
+
 {% block body %}
 <div class="vh-100 p-4">
     <div class="nes-container h-100 d-flex flex-column">
