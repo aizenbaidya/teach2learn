@@ -1,5 +1,7 @@
 # Contributing
 
+All contributions to Teach2Learn are welcome! To contribute, fork this repository, create a new branch, make your changes, and open a pull request when ready!
+
 ## Running the development environment
 
 1. In one terminal, run: `docker compose down && docker compose up db; docker compose down`
