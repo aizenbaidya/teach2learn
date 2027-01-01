@@ -6,7 +6,9 @@
 <div class="vh-100 p-4">
     <div class="d-flex flex-column nes-container h-100">
         <div class="d-flex align-items-center">
-            <img src="{{ url_for('static', filename='img/apple.svg') }}" style="width: 2.5rem;">
+            <a href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='img/apple.svg') }}" style="width: 2.5rem;">
+            </a>
             <h1 class="mb-0">Teach2Learn</h1>
             <div class="ms-auto d-flex align-items-center gap-2">
                 {% if g.user %}
