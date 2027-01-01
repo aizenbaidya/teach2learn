@@ -5,7 +5,11 @@
 {% block body %}
 <div class="vh-100 p-4">
     <div class="nes-container h-100">
-        <button type="button" class="nes-btn is-primary">Primary</button>
+        <h1>Teach2Learn</h1>
+        <p>{{ g.user.username }}</p>
+        <form action="{{ url_for('auth.logout') }}" method="post">
+            <button type="submit" class="nes-btn">Logout</button>
+        </form>
     </div>
 </div>
 {% endblock %}

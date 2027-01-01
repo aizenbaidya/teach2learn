@@ -33,6 +33,10 @@ def create_app():
     def page_not_found(e):
         return render_template("404.html", error=e), 404
 
+    @app.errorhandler(405)
+    def method_not_allowed(e):
+        return render_template("405.html", error=e), 405
+
     from . import auth
 
     app.register_blueprint(auth.bp)

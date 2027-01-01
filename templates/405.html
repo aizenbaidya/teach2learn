@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Method Not Allowed{% endblock %}
+
+{% block head %}
+<link rel="preload" href="{{ url_for('static', filename='img/rotten-apple.webp') }}" as="image" type="image/webp"
+    fetchpriority="high" />
+{% endblock %}
+
+{% block body %}
+<div class="vh-100 p-4">
+    <div class="nes-container h-100 d-flex flex-column">
+        <h1 class="mb-4">Method Not Allowed</h1>
+        <p style="color: #A9A9A9;">{{ error }}</p>
+        <div class="my-auto">
+            <img src="{{ url_for('static', filename='img/rotten-apple.webp') }}" style="height: 8rem;"
+                class="mx-auto d-block">
+        </div>
+    </div>
+</div>
+{% endblock %}
