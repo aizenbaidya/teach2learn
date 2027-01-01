@@ -11,3 +11,7 @@ All contributions to Teach2Learn are welcome! To contribute, fork this repositor
 ## Helpful tips
 
 1. To open the PostgreSQL interactive terminal while the Postgres container is running, enter the following in your terminal: `docker compose exec db psql -U aizen -d ganesha`
+2. To convert an SVG to WebP:
+    1. `rsvg-convert input.svg -o temp.png`
+    2. `cwebp -q <quality> temp.png -o output.webp`
+        1. You may optionally use `-lossless` in place of `-q <quality>`
