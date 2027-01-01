@@ -1,0 +1,3 @@
+.nes-container.with-title > .title {
+    background-color: var(--my-background-color);
+}

@@ -7,6 +7,7 @@ export default defineConfig({
         rolldownOptions: {
             input: {
                 base: "static/js/base.js",
+                home: "static/js/home.js",
                 "auth-base": "static/js/auth/auth-base.js",
                 signup: "static/js/auth/signup.js",
             },

@@ -2,6 +2,11 @@
 
 {% block title %}Home{% endblock %}
 
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dist/home.css') }}">
+<script src="{{ url_for('static', filename='dist/home.js') }}" defer></script>
+{% endblock %}
+
 {% block body %}
 <div class="vh-100 p-4">
     <div class="d-flex flex-column nes-container h-100">

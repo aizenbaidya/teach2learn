@@ -1,3 +1,7 @@
+:root {
+    --my-background-color: #f2f0ef;
+}
+
 body {
-    background-color: #f2f0ef;
+    background-color: var(--my-background-color);
 }
