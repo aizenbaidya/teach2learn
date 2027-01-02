@@ -1,6 +1,8 @@
+import os
+
 from flask import Flask, render_template
 from dotenv import load_dotenv
-import os
+from datetime import timedelta
 
 from .auth import login_required
 
@@ -19,6 +21,7 @@ def create_app():
     app = Flask(__name__, template_folder="../templates/", static_folder="../static/")
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+    app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=7)
 
     from .extensions import db
 
