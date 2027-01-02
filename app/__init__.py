@@ -41,8 +41,10 @@ def create_app():
         return render_template("405.html", error=e), 405
 
     from . import auth
+    from . import teach
 
     app.register_blueprint(auth.bp)
+    app.register_blueprint(teach.bp)
 
     with app.app_context():
         db.create_all()
