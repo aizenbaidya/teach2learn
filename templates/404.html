@@ -3,8 +3,9 @@
 {% block title %}Page Not Found{% endblock %}
 
 {% block head %}
-<link rel="preload" href="{{ url_for('static', filename='img/rotten-apple.webp') }}" as="image" type="image/webp"
-    fetchpriority="high" />
+<link rel="preload" href="{{ url_for('static', filename='img/rotten-apple/rotten-apple.webp') }}" as="image"
+    type="image/webp" fetchpriority="high" />
+<script src="{{ url_for('static', filename='dist/404.js') }}" defer></script>
 {% endblock %}
 
 {% block body %}
@@ -13,8 +14,8 @@
         <h1 class="mb-4">Page Not Found</h1>
         <p style="color: #A9A9A9;">{{ error }}</p>
         <div class="my-auto">
-            <img src="{{ url_for('static', filename='img/rotten-apple.webp') }}" style="height: 8rem;"
-                class="mx-auto d-block">
+            <img id="rottenAppleImg" src="{{ url_for('static', filename='img/rotten-apple/rotten-apple.webp') }}"
+                style="height: 8rem;" class="mx-auto d-block">
         </div>
     </div>
 </div>

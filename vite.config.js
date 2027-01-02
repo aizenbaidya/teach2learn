@@ -6,6 +6,7 @@ export default defineConfig({
         outDir: "static/dist",
         rolldownOptions: {
             input: {
+                404: "static/js/404.js",
                 base: "static/js/base.js",
                 home: "static/js/home.js",
                 "auth-base": "static/js/auth/auth-base.js",
